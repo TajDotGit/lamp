@@ -1,0 +1,92 @@
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/700.css';
+@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/inter';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens: "practical dark academia". Stored as RGB channels so Tailwind can apply alpha. */
+:root {
+  --bg: 21 17 14;               /* #15110E ink-walnut */
+  --surface: 30 25 21;          /* #1E1915 */
+  --surface-raised: 40 33 28;   /* #28211C */
+  --border: 58 48 41;           /* #3A3029 */
+  --text: 234 226 211;          /* #EAE2D3 parchment */
+  --text-muted: 169 158 142;    /* #A99E8E */
+  --accent: 142 47 58;          /* #8E2F3A oxblood */
+  --accent-hover: 166 58 70;    /* #A63A46 */
+  --brass: 198 162 90;          /* #C6A25A */
+  --correct: 95 138 98;         /* #5F8A62 library green */
+  --incorrect: 184 90 80;       /* #B85A50 */
+  --flag: 209 154 62;           /* #D19A3E */
+  --highlight-1: rgba(214, 178, 94, 0.35);
+  --highlight-2: rgba(142, 47, 58, 0.35);
+
+  /* Reading pane (swapped by .parchment) */
+  --reading-bg: var(--surface);
+  --reading-text: var(--text);
+  --reading-size: 17.5px;
+  --reading-leading: 1.65;
+
+  color-scheme: dark;
+}
+
+/* Parchment reading mode: swaps the reading pane only. */
+.parchment {
+  --reading-bg: 241 233 218;    /* #F1E9DA */
+  --reading-text: 42 34 28;     /* #2A221C */
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-text antialiased;
+    min-height: 100dvh;
+  }
+  /* Very faint paper grain; disable by removing .grain from <body>. */
+  body.grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  }
+  h1, h2, h3 {
+    @apply font-display font-semibold tracking-wide;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--brass));
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--highlight-1);
+  }
+}
+
+@layer components {
+  .small-caps {
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
+  }
+  .brass-rule {
+    @apply mt-2 h-px w-16 bg-brass/70;
+  }
+  .reading {
+    @apply font-reading;
+    font-size: var(--reading-size);
+    line-height: var(--reading-leading);
+    background: rgb(var(--reading-bg));
+    color: rgb(var(--reading-text));
+  }
+  .tabular {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
